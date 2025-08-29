@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>🐕 Epic Dog Runner</title>
+        <link rel="icon" href="icon.ico"/>
+        <link rel="stylesheet" href="style.css"/>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@700,800&display=swap" rel="stylesheet">
+    </head>
+
+    <body onkeyup="k(event);" onkeydown="keyDown(event);" class="body">
+        
+        <!-- Start Screen -->
+        <div id="startScreen" class="start-screen">
+            <div class="game-title">
+                <h1 class="title-main">🐕 EPIC DOG RUNNER</h1>
+                <h2 class="title-sub">Endless Adventure Awaits!</h2>
+            </div>
+            <div class="instructions">
+                <div class="instruction-item">
+                    <span class="key">ENTER</span> Start Running
+                </div>
+                <div class="instruction-item">
+                    <span class="key">SPACE</span> Jump Over Obstacles
+                </div>
+            </div>
+            <button onclick="startGame();" class="start-btn">START GAME</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div class="b" id="b">
+            <div class="game-ui">
+                <div class="score-container">
+                    <span class="score-label">SCORE</span>
+                    <span class="score" id="score1">0</span>
+                </div>
+                <div class="high-score-container">
+                    <span class="score-label">BEST</span>
+                    <span class="high-score" id="highScore">0</span>
+                </div>
+                <div class="lives-container">
+                    <span class="score-label">LIVES</span>
+                    <div class="lives" id="lives">
+                        <span class="heart">❤️</span>
+                        <span class="heart">❤️</span>
+                        <span class="heart">❤️</span>
+                    </div>
+                </div>
+            </div>
+
+            <img class="dog" id="dog" src="Run (1).png"/>
+            
+            <!-- Power-ups -->
+            <div id="powerUps" class="power-ups"></div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="end" class="end">
+            <div class="game-over-content">
+                <h1 class="game-over-title">💀 GAME OVER</h1>
+                <div class="final-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Final Score</span>
+                        <span class="stat-value" id="endscore">0</span>
+                    </div>
+                    <div class="stat-item" id="newRecordDiv" style="display: none;">
+                        <span class="new-record">🏆 NEW RECORD!</span>
+                    </div>
+                </div>
+                <div class="game-over-buttons">
+                    <button onclick="r();" class="btn retry-btn">🔄 Try Again</button>
+                    <button onclick="backToMenu();" class="btn menu-btn">🏠 Main Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pauseScreen" class="pause-screen">
+            <div class="pause-content">
+                <h2 class="pause-title">⏸️ PAUSED</h2>
+                <button onclick="resumeGame();" class="btn resume-btn">▶️ Resume</button>
+                <button onclick="backToMenu();" class="btn menu-btn">🏠 Main Menu</button>
+            </div>
+        </div>
+
+        <!-- Particles Container -->
+        <div id="particles" class="particles"></div>
+
+        <script src="script.js"></script>
+    </body>
+
+</html>
